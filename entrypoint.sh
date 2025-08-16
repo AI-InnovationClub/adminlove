@@ -45,6 +45,10 @@ if [ -f /tmp/mysql-root-password ]; then
     mysql -u root -p"CTF_P@ssw0rd!" -e "CREATE USER IF NOT EXISTS 'ctf_user'@'%' IDENTIFIED BY 'CTF_P@ssw0rd!';" 2>/dev/null || true
     mysql -u root -p"CTF_P@ssw0rd!" -e "GRANT ALL PRIVILEGES ON \`prefabricated_love\`.* TO 'ctf_user'@'%';" 2>/dev/null || true
     mysql -u root -p"CTF_P@ssw0rd!" -e "FLUSH PRIVILEGES;" 2>/dev/null || true
+    
+    # 导入初始数据
+    echo "导入初始数据..."
+    mysql -u root -p"CTF_P@ssw0rd!" prefabricated_love < /var/www/html/init.sql 2>/dev/null || true
 fi
 
 # 启动 PHP-FPM (使用正确的PHP 7.0版本)
@@ -53,6 +57,10 @@ php-fpm7.0 &
 # 启动 Nginx
 nginx &
 
-# 保持容器运行
+# 创建日志文件（如果不存在）
+touch /var/log/nginx/access.log /var/log/nginx/error.log
+
+# 保持容器运行并显示所有日志
 echo "所有服务已启动，容器正在运行..."
+echo "显示 Nginx 日志:"
 tail -f /var/log/nginx/access.log /var/log/nginx/error.log

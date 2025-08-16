@@ -67,7 +67,7 @@ RUN echo 'server { \
 RUN mkdir -p /var/log/supervisor
 
 # 复制 Supervisor 配置
-COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+# COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # 复制启动脚本
 COPY entrypoint.sh /entrypoint.sh
