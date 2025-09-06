@@ -176,7 +176,7 @@ $admin_pass = preg_replace('/\bor\b/', '', $admin_pass); // 只移除小写or
     <div class="audio-controls">
         <div class="audio-title">背景音乐控制</div>
         <button onclick="document.getElementById('bgm').play()">▶</button>
-        <button onclick="document.getElementById('bgm').pause()">⏸⏸⏸</button>
+        <button onclick="document.getElementById('bgm').pause()">⏸</button>
         <input type="range" min="0" max="1" step="0.01" value="0.3" 
             onchange="document.getElementById('bgm').volume = this.value">
     </div>

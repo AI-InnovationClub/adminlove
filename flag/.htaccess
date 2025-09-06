@@ -1,4 +1,4 @@
-<Files "flag.txt">
+<Files "flag">
    Require all denied
    Deny from all
 </Files>
