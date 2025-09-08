@@ -2,8 +2,8 @@
 
 image_name=web-adminlove
 image_version=1.0
-docker_name="ctf-web-adminlove"
-docker_port="30001"
+docker_name="ctf-${image_name}"
+docker_port="30000"
 
 # 停止并删除现有容器（如果存在）
 docker stop $docker_name 2>/dev/null || true
